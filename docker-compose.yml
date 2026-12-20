@@ -1,0 +1,18 @@
+services:
+  hub:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      A2A_BRIDGE_DATA_DIR: /data
+      A2A_BRIDGE_ADMIN_KEY: ${A2A_BRIDGE_ADMIN_KEY}
+      A2A_BRIDGE_SIGNING_SECRET: ${A2A_BRIDGE_SIGNING_SECRET}
+      A2A_BRIDGE_KILL_SWITCH: ${A2A_BRIDGE_KILL_SWITCH:-0}
+      A2A_BRIDGE_ALLOW_LOOPBACK_DOORBELL: ${A2A_BRIDGE_ALLOW_LOOPBACK_DOORBELL:-}
+    volumes:
+      - hub-data:/data
+    restart: unless-stopped
+
+volumes:
+  hub-data:
